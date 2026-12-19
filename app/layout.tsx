@@ -6,13 +6,13 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata = {
   metadataBase: new URL('https://pekan-christian-community.vercel.app/'),
-  applicationName: 'Pekan Chrisitian Community',
+  applicationName: 'Pekan Christian Community',
   referrer: 'origin-when-cross-origin',
-  keywords: ['PCC', 'Pekan Chrisitian Community', 'Pekan Christian', 'Christian in Pekan'],
+  keywords: ['PCC', 'Pekan Christian Community', 'Pekan Christian', 'Christian in Pekan'],
   authors: [{ name: 'Hovah', url: 'https://hovahyii.vercel.app/'}],
   creator: 'Hovah Yii',
   title: 'Pekan Christian Community',
-  description: "Explore upcoming events at Pekan Christian Community. Join us for worship services, Bible studies, community outreach, and fellowship gatherings. Everyone is welcome!",
+  description: "Grow in faith with Pekan Christian Community. Explore Bible study guides, daily devotion, and photos and videos of life together.",
   openGraph: {
       title: {
         default: 'Pekan Christian Community', // a default is required when creating a template
@@ -35,7 +35,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`text-black ${inter.className}`}>{children}
+      <body className={inter.className}>{children}
       <Analytics />
       </body>
       

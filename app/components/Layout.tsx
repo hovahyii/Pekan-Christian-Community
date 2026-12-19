@@ -1,124 +1,42 @@
-'use client'
+'use client';
 
-import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { FaCalendar, FaInfoCircle, FaBlog } from 'react-icons/fa';
-import { GiMusicalNotes } from "react-icons/gi";
-import { GiSlicedBread } from "react-icons/gi";
+import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 
+const navigation = [
+  { href: '/', label: 'Home' },
+  { href: '/bible-study', label: 'Bible study' },
+  { href: '/devotion', label: 'Devotion' },
+  { href: '/blogs', label: 'Blogs' },
+  { href: '/about', label: 'About' },
+];
 
-
-interface LayoutProps {
-  children: React.ReactNode;
-}
-
-
-
-const Layout: React.FC<LayoutProps> = ({ children }) => {
-  const [activePage, setActivePage] = useState<string>(''); // Initialize the activePage state
-
-  useEffect(() => {
-    // Use the window location to determine the active page
-    const currentPath = window.location.pathname;
-    setActivePage(currentPath);
-  }, []);
+export default function Layout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
 
   return (
-    <div className="bg-white min-h-screen ">
-      {/* Mobile app-like bottom navigation bar */}
-      <div className="bottom-0 w-full bg-[#142a59] p-4 flex justify-evenly  z-10 fixed">
-        <Link href="/events"
-          className={`text-white flex flex-col items-center ${
-            activePage === '/events' ? 'active' : ''
-          }`}
-        >
-          <FaCalendar
-            size={24}
-            color={activePage === '/events' ? '#ffcc00' : 'white'} // Change icon color
-          />
-          <span
-            style={{
-              color: activePage === '/events' ? '#ffcc00' : 'white', // Change text color
-            }}
-          >
-            Events
-          </span>
+    <div className="site-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <header className="site-header">
+        <Link href="/" className="site-brand" aria-label="Pekan Christian Community home">
+          <Image src="/logo.png" alt="" width={48} height={48} />
+          <span>Pekan Christian<span className="brand-second">Community</span></span>
         </Link>
-        <Link href="/praise-and-worship"
-          className={`text-white flex flex-col items-center ${
-            activePage === '/prayers' ? 'active' : ''
-          }`}
-        >
-          <GiMusicalNotes
-            size={24}
-            color={activePage === '/praise-and-worship' ? '#ffcc00' : 'white'} // Change icon color
-          />
-          <span
-            style={{
-              color: activePage === '/praise-and-worship' ? '#ffcc00' : 'white', // Change text color
-            }}
-          >
-            Songs
-          </span>
-        </Link>
-
-        <Link href="/devotion"
-          className={`text-white flex flex-col items-center ${
-            activePage === '/devotion' ? 'active' : ''
-          }`}
-        >
-          <GiSlicedBread 
-            size={24}
-            color={activePage === '/devotion' ? '#ffcc00' : 'white'} // Change icon color
-          />
-          <span
-            style={{
-              color: activePage === '/devotion' ? '#ffcc00' : 'white', // Change text color
-            }}
-          >
-            Devotion
-          </span>
-        </Link>
-        <Link href="/blogs"
-          className={`text-white flex flex-col items-center ${
-            activePage === '/blogs' ? 'active' : ''
-          }`}
-        >
-          <FaBlog
-            size={24}
-            color={activePage === '/blogs' ? '#ffcc00' : 'white'} // Change icon color
-          />
-          <span
-            style={{
-              color: activePage === '/blogs' ? '#ffcc00' : 'white', // Change text color
-            }}
-          >
-            Blogs
-          </span>
-        </Link>
-        <Link href="/about"
-          className={`text-white flex flex-col items-center ${
-            activePage === '/about' ? 'active' : ''
-          }`}
-        >
-          <FaInfoCircle
-            size={24}
-            color={activePage === '/about' ? '#ffcc00' : 'white'} // Change icon color
-          />
-          <span
-            style={{
-              color: activePage === '/about' ? '#ffcc00' : 'white', // Change text color
-            }}
-          >
-            About
-          </span>
-        </Link>
-      </div>
-
-      {/* Content */}
-      <main className="container  p-4">{children}</main>
+        <nav className="site-nav" aria-label="Main navigation">
+          {navigation.map(({ href, label }) => (
+            <Link key={href} href={href}
+              aria-current={(href === '/' ? pathname === '/' : pathname.startsWith(href)) ? 'page' : undefined}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+      </header>
+      <main id="main-content" className="site-main">{children}</main>
+      <footer className="site-footer">
+        <div><strong>Pekan Christian Community</strong><p>Connecting, supporting, and growing together in Christ.</p></div>
+        <Link href="/about">Get to know our community</Link>
+      </footer>
     </div>
   );
-};
-
-export default Layout;
+}

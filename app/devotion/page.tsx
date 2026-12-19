@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
+import DevotionImage from "../components/DevotionImage";
+import { getDevotionImage } from "../../lib/devotion-images";
 import Layout from "../components/Layout";
 import type { Metadata } from 'next'
 import moment from 'moment-timezone';
@@ -36,43 +37,24 @@ export default async function Devotion(){
             {devotions && devotions.map((devotion) => (
                 <main key={devotion.title} className="flex h-full overflow-hidden mb-24">
                 <div className="m-auto  my-0">
-                        <Image
-                            src={devotion.shareable_image}
-                            alt={devotion.title}
-                            width={1000}
-                            height={1000}
-                            priority={true}
-                            className="object-fit"
-                        />
-                        <div className="h-48 w-full max-w-screen-md mx-auto relative">                                
-                            <div className="p-4 absolute bottom-2 left-0 ">
-                                <h2 className="text-4xl  text-black leading-tight font-extrabold text-justify">
-                                    {devotion.title}
-                                </h2>
-                                <div className="flex mt-3">
-                                    <Image
-                                         src={
-                                            devotion.author_link && devotion.author_link.includes("https://odb.org/author/")
-                                            ? "https://d626yq9e83zk1.cloudfront.net/authors/" +
-                                              devotion.author_link.replace("https://odb.org/author/", "").split("/")[0] + ".jpg"
-                                            : "/default-author.jpg"  // Path to a default image if author_link is not valid
-                                        }
-                                        alt={devotion.author_name}
-                                        width={40}  // Adjust the size here
-                                        height={40}  // Make sure width and height are the same
-                                        className="rounded object-cover	"
-                                    />
-                                   <p className="font-semibold text-black text-xl absolute left-16">
-                                        <Link href={devotion.author_link || "#"} target="_blank" rel="noopener noreferrer">
+                        <DevotionImage src={getDevotionImage(devotion)} title={devotion.title} />
+                        <header className="w-full max-w-screen-md mx-auto px-4 lg:px-0 pt-8 pb-4">
+                            <h1 className="text-3xl md:text-4xl leading-tight font-extrabold text-left">
+                                {devotion.title}
+                            </h1>
+                            <div className="mt-6 flex flex-col gap-2">
+                                <p className="font-semibold text-lg">
+                                    {devotion.author_link ? (
+                                        <Link href={devotion.author_link} target="_blank" rel="noopener noreferrer">
                                             {devotion.author_name || "Author Unknown"}
                                         </Link>
-                                    </p>
-                                    <p className="font-semibold text-black text-sm absolute bottom-4 left-16">
-                                        {new Date().toDateString()}
-                                    </p>
-                                </div>
+                                    ) : (devotion.author_name || "Author Unknown")}
+                                </p>
+                                <p className="text-sm text-gray-600">
+                                    {new Date().toDateString()}
+                                </p>
                             </div>
-                        </div>
+                        </header>
                         <div className="px-4 lg:px-0 mt-6 text-gray-700 max-w-screen-md mx-auto text-lg leading-relaxed">
                             <p className="text-lg font-semibold text-gray-600 text-justify leading-tight md:text-2xl pb-8">
                                 Bible in a Year:{" "}
@@ -110,7 +92,7 @@ export default async function Devotion(){
                                 />
                             </div>
                             <div
-                                className="text-black whitespace-pre-line text-pretty text-justify	"
+                                className="mb-10 text-black whitespace-pre-line text-pretty text-justify	"
                                 dangerouslySetInnerHTML={{ __html: devotion.content }}
                             />
                             <div className="p-2 text-bold border border-black">
