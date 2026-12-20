@@ -1,0 +1,3 @@
+This is a clearly labelled integration test for the Telegram blog intake.
+
+Please close this test pull request rather than merge it. No real community submission is included.
