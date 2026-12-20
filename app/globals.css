@@ -96,7 +96,7 @@ h1, h2, h3 { color: var(--navy); text-wrap: balance; }
 @media (max-width: 760px) {
   .site-header, .site-main, .site-footer { width: calc(100% - 40px); }
   .site-header { padding-block: 20px 8px; gap: 16px; }
-  .site-brand { font-size: 16px; }
+  .site-brand { font-size: 16px; width: 100%; justify-content: center; }
   .site-nav { width: 100%; justify-content: space-between; gap: 6px; }
   .site-nav a { font-size: 13px; padding-inline: 2px; }
   .site-main { padding-block: 36px 56px; }
